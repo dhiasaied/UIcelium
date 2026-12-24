@@ -1,0 +1,242 @@
+:root {
+  --night: #080808;
+  --tile: #151517;
+  --line: #333138;
+  --bone: #f3eee4;
+  --dim: #b3ada3;
+  --main: #5a41e6;
+  --main-up: #6d54f7;
+  --font: 'Gabarito Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --edge: clamp(16px, 3.2vw, 48px);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--night);
+  scrollbar-color: #444 var(--night);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--bone);
+  font: 400 17px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  color: #fff;
+  background: var(--main);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #a99bff;
+  outline-offset: 3px;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.stage.is-ready {
+  opacity: 1;
+}
+
+.stage canvas {
+  touch-action: pan-y !important;
+}
+
+#ground {
+  position: fixed;
+  inset: 0;
+  background: var(--night);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The page lets clicks through to the field; only real controls catch them. */
+.page {
+  position: relative;
+  pointer-events: none;
+}
+
+.page :is(a, button, input, select, label, .panel, .bar, .search, footer) {
+  pointer-events: auto;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--night);
+  color: var(--dim);
+  transition: opacity 0.7s, visibility 0.7s;
+}
+
+.cover.is-gone {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.no-scene {
+  position: absolute;
+  bottom: 24px;
+  left: var(--edge);
+  right: var(--edge);
+  text-align: center;
+  color: var(--dim);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.12s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-main {
+  color: #fff;
+  background: var(--main);
+}
+
+.btn-main:hover {
+  background: var(--main-up);
+}
+
+.btn-pale {
+  color: #141210;
+  background: var(--bone);
+}
+
+.btn-pale:hover {
+  background: #fff;
+}
+
+.btn-quiet {
+  background: #2a282d;
+}
+
+.btn-quiet:hover {
+  background: #39363d;
+}
+
+.btn-wide {
+  width: 100%;
+}
+
+.btn i,
+.found i,
+.nursery i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.icon-btn:hover {
+  background: #2a282d;
+}
+
+.link {
+  min-height: 28px;
+  text-decoration: underline;
+  text-decoration-color: #77717d;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.dim,
+.is-dim {
+  color: var(--dim);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+
+.logo i {
+  font-style: normal;
+  color: #a294ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
