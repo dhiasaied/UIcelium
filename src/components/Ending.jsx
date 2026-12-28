@@ -30,7 +30,7 @@ export function Ending() {
         </div>
         <div className="credits">
           <Logo />
-          <p>Designed and built by Dhia Eddine Saied. An original project inspired by <a href="https://uiverse.io/" target="_blank" rel="noreferrer">Uiverse</a>.</p>
+          <p>Designed and built by Dhia Eddine Saied.</p>
           <p>{AUTHOR.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</p>
         </div>
       </footer>

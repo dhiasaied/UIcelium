@@ -8,7 +8,7 @@
 
 UIcelium turns a component library into a place you can explore. Every tile holds a fungus that *is* a UI element: a fairy ring is the loader, elf cups are the radio buttons, and a veiled lady is the reveal card. Press one and it behaves like the element it stands for. Open it and you get the working component, controls to restyle it, and the code to copy.
 
-The project is inspired by the atmosphere of [Uiverse](https://uiverse.io/): a near-black page, a large centred headline, a search bar and a grid of live tiles. The concept, 3D models, textures, components and code are original.
+The page has a near-black background, a large centred headline, a search bar and a grid of live tiles. The concept, 3D models, textures, components and code are original.
 
 ## Project Objectives
 
